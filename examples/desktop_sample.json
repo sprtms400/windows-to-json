@@ -1,0 +1,164 @@
+[
+  {
+    "index": 1,
+    "lt_x": 619,
+    "lt_y": 92,
+    "rb_x": 1301,
+    "rb_y": 449,
+    "texts": [
+      {
+        "text": "Command Prompt\n",
+        "lt_x": 10,
+        "lt_y": 8,
+        "rb_x": 146,
+        "rb_y": 30
+      },
+      {
+        "text": "",
+        "lt_x": 645,
+        "lt_y": 9,
+        "rb_x": 664,
+        "rb_y": 29
+      },
+      {
+        "text": "oft Windows [Version 10.0.19045.3803]\n",
+        "lt_x": 64,
+        "lt_y": 46,
+        "rb_x": 405,
+        "rb_y": 71
+      },
+      {
+        "text": "Version\n",
+        "lt_x": 180,
+        "lt_y": 47,
+        "rb_x": 254,
+        "rb_y": 70
+      },
+      {
+        "text": "",
+        "lt_x": 292,
+        "lt_y": 72,
+        "rb_x": 352,
+        "rb_y": 96
+      },
+      {
+        "text": "",
+        "lt_x": 12,
+        "lt_y": 73,
+        "rb_x": 43,
+        "rb_y": 96
+      },
+      {
+        "text": "Microsoft Corporation. All rights\n",
+        "lt_x": 41,
+        "lt_y": 73,
+        "rb_x": 356,
+        "rb_y": 97
+      },
+      {
+        "text": "reserved\n",
+        "lt_x": 356,
+        "lt_y": 74,
+        "rb_x": 437,
+        "rb_y": 96
+      },
+      {
+        "text": "C:\\Users\\Administrator>\n",
+        "lt_x": 9,
+        "lt_y": 124,
+        "rb_x": 227,
+        "rb_y": 150
+      }
+    ],
+    "window_type": "cmd_window",
+    "buttons": []
+  },
+  {
+    "index": 2,
+    "lt_x": 150,
+    "lt_y": 470,
+    "rb_x": 570,
+    "rb_y": 683,
+    "texts": [
+      {
+        "text": "lype the name of a program, folder, docume\n",
+        "lt_x": 58,
+        "lt_y": 44,
+        "rb_x": 373,
+        "rb_y": 69
+      },
+      {
+        "text": "or Intemet resource, and Windows will open\n",
+        "lt_x": 59,
+        "lt_y": 66,
+        "rb_x": 372,
+        "rb_y": 88
+      },
+      {
+        "text": "for you.\n",
+        "lt_x": 50,
+        "lt_y": 88,
+        "rb_x": 112,
+        "rb_y": 110
+      },
+      {
+        "text": "Open:\n",
+        "lt_x": 11,
+        "lt_y": 117,
+        "rb_x": 61,
+        "rb_y": 142
+      },
+      {
+        "text": "cmd\n",
+        "lt_x": 73,
+        "lt_y": 119,
+        "rb_x": 110,
+        "rb_y": 141
+      },
+      {
+        "text": "Cancel\n",
+        "lt_x": 223,
+        "lt_y": 168,
+        "rb_x": 279,
+        "rb_y": 191
+      },
+      {
+        "text": "Browse...\n",
+        "lt_x": 323,
+        "lt_y": 171,
+        "rb_x": 395,
+        "rb_y": 190
+      }
+    ],
+    "window_type": "run_window",
+    "buttons": [
+      {
+        "index": 1,
+        "lt_x": 95,
+        "lt_y": 165,
+        "rb_x": 193,
+        "rb_y": 197
+      },
+      {
+        "index": 2,
+        "lt_x": 203,
+        "lt_y": 165,
+        "rb_x": 301,
+        "rb_y": 198,
+        "texts": [
+          "Cancel\n"
+        ]
+      },
+      {
+        "index": 3,
+        "lt_x": 311,
+        "lt_y": 165,
+        "rb_x": 408,
+        "rb_y": 198,
+        "texts": [
+          "Browse...\n"
+        ]
+      }
+    ]
+  }
+]

@@ -82,15 +82,17 @@ run_windows = [w for w in windows if w["window_type"] == WindowType.RUN_WINDOW]
 ```json
 [
   {
-    "index": 1,
-    "lt_x": 120, "lt_y": 478, "rb_x": 540, "rb_y": 691,
+    "index": 2,
+    "lt_x": 150, "lt_y": 470, "rb_x": 570, "rb_y": 683,
     "window_type": "run_window",
     "texts": [
-      { "text": "Open:\n", "lt_x": 11, "lt_y": 120, "rb_x": 58, "rb_y": 141 }
+      { "text": "for you.\n", "lt_x": 50, "lt_y": 88, "rb_x": 112, "rb_y": 110 },
+      { "text": "Open:\n",    "lt_x": 12, "lt_y": 118, "rb_x": 62,  "rb_y": 141 }
     ],
     "buttons": [
-      { "index": 1, "lt_x": 89, "lt_y": 167, "rb_x": 186, "rb_y": 197 },
-      { "index": 2, "lt_x": 199, "lt_y": 167, "rb_x": 296, "rb_y": 197, "texts": ["Cancel\n"] }
+      { "index": 1, "lt_x": 95,  "lt_y": 165, "rb_x": 193, "rb_y": 197 },
+      { "index": 2, "lt_x": 203, "lt_y": 165, "rb_x": 301, "rb_y": 198, "texts": ["Cancel\n"] },
+      { "index": 3, "lt_x": 311, "lt_y": 165, "rb_x": 408, "rb_y": 198, "texts": ["Browse...\n"] }
     ]
   }
 ]
@@ -105,13 +107,39 @@ run_windows = [w for w in windows if w["window_type"] == WindowType.RUN_WINDOW]
 
 ## 예제
 
-`examples/run_dialog.png` 는 합성한 실행(Run) 대화상자 이미지이고, `examples/run_dialog.json` 은 그 출력입니다. 실제 자산 화면은 리포에 포함하지 않습니다. 출력 형식을 눈으로 확인하는 용도이며, 가중치를 배치한 뒤에는 회귀 테스트로도 쓸 수 있습니다.
+`examples/desktop_sample.png` 은 합성한 윈도우 데스크탑 화면입니다(바탕화면 아이콘, 작업표시줄, 명령 프롬프트, 실행창). 실제 자산 화면은 리포에 포함하지 않습니다.
+
+검출 결과를 원본 위에 그려서 확인할 수 있습니다.
 
 ```bash
-python3 -m windows_to_json.cli examples/run_dialog.png | diff - examples/run_dialog.json
+python3 examples/annotate.py examples/desktop_sample.png -o annotated.png
 ```
 
-이미지는 `python3 examples/make_sample_image.py` 로 다시 만들 수 있습니다.
+![검출 결과](examples/desktop_sample_annotated.png)
+
+파랑이 창, 초록이 텍스트 박스, 주황이 버튼입니다. 창 2개를 잡아 각각 `cmd_window` / `run_window` 로 판별했고, 버튼에는 겹친 OCR 텍스트가 라벨로 붙었습니다.
+
+전체 출력은 `examples/desktop_sample.json` 에 있습니다.
+
+```bash
+python3 -m windows_to_json.cli examples/desktop_sample.png | diff - examples/desktop_sample.json
+```
+
+이미지는 `python3 examples/make_sample_image.py -o examples/desktop_sample.png` 로 다시 만들 수 있습니다.
+
+### 이 예제가 보여주는 것
+
+OCR 결과를 그대로 보면 문자열이 깨끗하지 않습니다.
+
+```
+"lype the name of a program, folder, docume\n"     <- Type -> lype, 뒷부분 잘림
+"or Intemet resource, and Windows will open\n"     <- Internet -> Intemet
+"oft Windows [Version 10.0.19045.3803]\n"          <- Micros 유실
+```
+
+그런데도 두 창의 유형 판정은 성공합니다. 창 유형을 **정확한 문자열 일치가 아니라 문자 멀티셋 커버리지**로 판정하기 때문입니다 — 몇 글자가 틀리거나 빠져도 점수가 급락하지 않습니다. 원격 화면 OCR 에서 완벽한 인식을 기대할 수 없기에 택한 설계입니다.
+
+검출이 완벽하지도 않습니다. 위 이미지에서 `OK` 버튼은 영역은 잡혔지만 라벨 텍스트 박스가 검출되지 않아 `texts` 키가 없습니다(`btn ?` 로 표시). 버튼 식별을 라벨 텍스트에만 의존하면 안 되는 이유입니다.
 
 ## 모듈 구성
 
@@ -123,6 +151,8 @@ python3 -m windows_to_json.cli examples/run_dialog.png | diff - examples/run_dia
 | `windows_to_json/window_classifier.py` | 기대 문구 대비 문자 커버리지로 창 유형 판정 |
 | `windows_to_json/types.py` | `YoloModelVariant`, `WindowType` |
 | `windows_to_json/cli.py` | CLI 진입점 |
+| `examples/annotate.py` | 검출 결과를 원본 이미지 위에 박스로 그려주는 확인용 스크립트 |
+| `examples/make_sample_image.py` | 데모용 합성 데스크탑 이미지 생성 |
 
 ## 튜닝 지점
 
