@@ -1,0 +1,90 @@
+[
+  {
+    "index": 1,
+    "lt_x": 120,
+    "lt_y": 478,
+    "rb_x": 540,
+    "rb_y": 691,
+    "texts": [
+      {
+        "text": "Type the name of a program, folder, document,\n",
+        "lt_x": 18,
+        "lt_y": 45,
+        "rb_x": 324,
+        "rb_y": 71
+      },
+      {
+        "text": "or Internet resource, and Windows will open it\n",
+        "lt_x": 17,
+        "lt_y": 66,
+        "rb_x": 322,
+        "rb_y": 89
+      },
+      {
+        "text": "for you.\n",
+        "lt_x": 11,
+        "lt_y": 89,
+        "rb_x": 68,
+        "rb_y": 109
+      },
+      {
+        "text": "cmd\n",
+        "lt_x": 72,
+        "lt_y": 119,
+        "rb_x": 108,
+        "rb_y": 140
+      },
+      {
+        "text": "Open:\n",
+        "lt_x": 11,
+        "lt_y": 120,
+        "rb_x": 58,
+        "rb_y": 141
+      },
+      {
+        "text": "Cancel\n",
+        "lt_x": 217,
+        "lt_y": 171,
+        "rb_x": 269,
+        "rb_y": 193
+      },
+      {
+        "text": "Browse...\n",
+        "lt_x": 328,
+        "lt_y": 174,
+        "rb_x": 396,
+        "rb_y": 192
+      }
+    ],
+    "window_type": "run_window",
+    "buttons": [
+      {
+        "index": 1,
+        "lt_x": 89,
+        "lt_y": 167,
+        "rb_x": 186,
+        "rb_y": 197
+      },
+      {
+        "index": 2,
+        "lt_x": 199,
+        "lt_y": 167,
+        "rb_x": 296,
+        "rb_y": 197,
+        "texts": [
+          "Cancel\n"
+        ]
+      },
+      {
+        "index": 3,
+        "lt_x": 309,
+        "lt_y": 167,
+        "rb_x": 406,
+        "rb_y": 197,
+        "texts": [
+          "Browse...\n"
+        ]
+      }
+    ]
+  }
+]

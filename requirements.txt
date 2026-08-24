@@ -1,0 +1,14 @@
+--index-url https://download.pytorch.org/whl/cpu
+--extra-index-url https://pypi.org/simple
+
+Pillow
+numpy
+opencv-python-headless
+
+# --- YOLO / Ultralytics (CPU only) ---
+torch==2.10.0
+torchvision==0.25.0
+ultralytics==8.3.248
+
+# --- OCR ---
+pytesseract==0.3.13

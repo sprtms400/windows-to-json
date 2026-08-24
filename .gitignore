@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+out/
+
+# 모델 가중치와 OCR 런타임은 리포에 포함하지 않는다 (README 의 "리포에 없는 것" 참고)
+windows_to_json/models/*.pt
+windows_to_json/tesseract_runtime/bin/
+windows_to_json/tesseract_runtime/tessdata/
